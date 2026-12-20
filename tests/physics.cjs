@@ -1,0 +1,59 @@
+const fs=require('fs'),assert=require('assert')
+let src=fs.readFileSync(fs.existsSync('dist/index.html')?'dist/index.html':'index.html','utf8').split('<script>')[1].split('</script>')[0]
+new Function(src)
+let seed=101;Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
+eval(src.slice(src.indexOf('let X=0'),src.indexOf('function wall('))+`
+function $(id){return {}}
+let wallet=0,mode,sound=false,best=0,localStorage={},mounts=Array(6).fill(['a']),W=1000,H=600
+function hud(){} function tone(){} function dialog(m){mode=m}
+const {min,max,sin}=Math,pi=Math.PI
+function run(n){for(let i=0;i<n*120;i++)tick(1/120)}
+start();run(100);console.log('idle',X,used,mode);assert.equal(used,63);assert.equal(mode,'over')
+start();run(1.1);press();run(1);assert.equal(flips,2);release()
+for(let i=0;i<6;i++){
+ start();run(1.4);ride=i;timeLeft=3;press();run(.32);console.log(i,h,speed);assert([speed>310,h>0,h>0,h>180,h<0,h>0][i]);release()
+}
+start();run(1.4);ride=1;timeLeft=2;objects=[{x:X,rock:true}];run(.1);assert(!hits)
+start();run(1.1);press();run(.10);assert(h>0&&rot===0);release();run(1);assert.equal(flips,0)
+start();run(1.1);ride=3;timeLeft=3;press();run(1.4);assert.equal(flips,3)
+start();run(1.2);let rider=objects.find(o=>o.m===0),initial=rider.x
+run(.2);assert(rider.x>initial&&rider.pace>0&&rider.pace<speed)
+mode='paused';let frozen=X;run(1);assert.equal(X,frozen)
+start();assert.equal(X,0);assert.equal(used,0)
+run(2.65);press();run(1.1);assert.equal(flips,2);assert.equal(ride,0)
+start();run(1.3);let before=gap;crash(true);run(.4);assert(gap<before-65)
+let stopped=stormX;mode='paused';run(1);assert.equal(stopped,stormX)
+start();run(1.3);let g0=gap;boost=1;run(.66);assert(gap>g0)
+stormX=X+5;gap=-5;run(.23);assert.equal(mode,'run');assert(gap>0)
+start();run(1.3);stormX=X+170;run(.03);assert.equal(mode,'over')
+let earned=wallet;run(.5);assert.equal(earned,wallet)
+start();run(1.25);press();run(.24);let altitude=h-ground(X),vy=v
+run(.1);assert(Math.abs(h-ground(X)-altitude-vy*.1+9.1)<.0001)
+for(let frame of [30,60,120]){
+ start();run(1.1);press()
+ for(let j=0;j<frame;j++)for(let k=0;k<120/frame;k++)tick(1/120)
+ assert.equal(flips,2);assert.equal(stun>0,false)
+}
+// 三条相互独立的金币串，最后一枚只允许结算一次
+start();opening=0;objects=[];mint(0,'low',7,600);mint(900,'arc',9,800);mint(2200,'sky',10,900)
+for(let i=0;i<6;i++)pickup(objects[i])
+pickup(objects[7]);assert.equal(rushes,0)
+pickup(objects[6]);pickup(objects[6]);assert.equal(rushes,1);assert.equal(gear,2)
+assert.equal(shield,2);assert.equal(coins,8)
+ride=3;contact({x:X});assert.equal(ride,3);assert.equal(bonus,350)
+for(let i=0;i<15;i++)raiseSpeed()
+assert.equal(gear,8)
+shield=0;fire=0;contact({x:X});assert.equal(ride,-1);assert(stun<=0)
+contact({x:X});assert(stun>0);let oldSpeed=speed;press();press();assert(stun<=0&&speed>oldSpeed)
+start();run(1.2);objects=[];next=50000;shield=2;run(2.02);assert(shield<=0)
+start();opening=0;h=200;v=-800
+for(let i=1;i<=3;i++){for(let step=0;step<12;step++)descent(1/120,0);assert.equal(fire,i)}
+contact({x:X});assert(stun<=0);assert.equal(bonus,100)
+h=.5;rot=pi;tilt=incline(X);flight(1/120,0);assert(stun>0)
+start();opening=0;let prior=gear
+for(let j=0;j<50;j++)descent(1/120,.3)
+assert.equal(gear,prior+1)
+start();run(1.18);stormX=X+30;gap=-30;crash(true);press();press();run(.5)
+assert(mode==='run'&&gap>0)
+console.log('Gameplay, collectible, storm, flame and recovery checks passed')
+`)
