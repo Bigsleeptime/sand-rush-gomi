@@ -1,10 +1,12 @@
-name: Game tests
+name: Game CI
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,5 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node tests/physics.cjs
-      - run: node tests/session.cjs
+      - name: Check standalone build
+        run: node scripts/build.mjs --check
+      - name: Test game physics
+        run: node tests/physics.cjs
+      - name: Test game sessions
+        run: node tests/session.cjs
