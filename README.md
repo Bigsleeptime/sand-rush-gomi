@@ -1,48 +1,34 @@
 # 滑沙大冒险 · Sand Rush
 
-一款可以离线玩的单键沙漠跑酷游戏。沿着沙丘寻找古币，借六种坐骑越过岩石，在沙尘暴追上你之前完成下一次空翻。
+[在线试玩](https://chenshiyi947-dotcom.github.io/sand-rush/) · [下载离线版 ZIP](https://github.com/chenshiyi947-dotcom/sand-rush/archive/refs/heads/main.zip) · [游玩指南](docs/gameplay.md) · [MIT 许可](LICENSE)
 
-**HTML5 Canvas · JavaScript · Web Audio · 零运行时依赖**
+[![Game CI](https://github.com/chenshiyi947-dotcom/sand-rush/actions/workflows/ci.yml/badge.svg)](https://github.com/chenshiyi947-dotcom/sand-rush/actions/workflows/ci.yml)
 
-## 下载与运行
+骑上角蜥冲下沙丘，收齐古币触发两秒护盾，在风墙追上你之前完成下一次空翻。用一个按键、鼠标或触屏就能玩。
 
-1. 在仓库首页选择 **Code → Download ZIP**。
-2. 解压文件，双击根目录的 [index.html](index.html)，用浏览器打开。
-3. 点击 **开始冒险**。手机推荐横屏，电脑可以用空格、方向上键或鼠标。
+## 开始游戏
 
-单独复制 `index.html` 也能玩。角色、场景、动画、纹理和声音都在文件里。最高距离、金币和滑板配色保存在当前浏览器中，浏览器限制本地存储时记录可能无法保留。
+- **手机**　打开[游戏网址](https://chenshiyi947-dotcom.github.io/sand-rush/)，横屏后轻点起跳，按住空翻，落地前松开。
+- **电脑**　按空格起跳，摔倒后连点加快起身，按 P 暂停或继续。
+- **离线**　下载并解压 ZIP，双击根目录的 [index.html](index.html)。也可以单独复制这个文件。运行游戏无需安装 Node.js。
 
-## 第一局怎么玩
+## 修改游戏
 
-先贴地追上角蜥，收齐第一串 7 枚古币，触发「鎏金狂飙」。趁金色护盾生效直接撞碎岩石，然后沿下一串弧形金币起跳。左上角的风墙距离越小，沙尘暴就越近。
-
-| 操作 | 效果 |
-| --- | --- |
-| 轻点或按空格 | 起跳 |
-| 持续按住，落地前松开 | 连续后空翻并收身 |
-| 摔倒后快速连点 | 加快起身 |
-| P 或 Esc | 暂停或继续 |
-
-## 坐骑与计分
-
-追上伙伴后自动骑乘。角蜥贴地加速，骆驼能挡撞，帝王蝎弹射高跳。骑秃鹫时连点振翅，骑沙虫时按住潜沙、松开跃出，飞毯则按住升高、松开下降。
-
-
-顶部显示 ×1 到 ×8 八档。每档增加基础速度的 7.2%，最高档为基础速度的 1.504 倍，再叠加坡度、坐骑和短时冲刺。稳定空翻落地、换乘、集齐一串金币和持续下陡坡都能升档，摔倒降三档，最低一档。
-
-每米 1 分，每枚金币 10 分，每圈成功空翻 60 分。集齐一串额外获得 150 分和两秒护盾。护盾碎石加 200 分，俯冲尾焰碎石加 100 分，二者同时生效时优先结算护盾。普通撞石时坐骑先挡一次并脱离。头朝下扎入沙地仍会摔倒。左上徽章显示风墙前缘距离，距离归零后还有短暂脱险空间。
-
-## 开发与测试
-
-入口 frame 调度 tick 和 draw。物理更新子步长不超过 1/120 秒。各实体按 create、update、draw 分开，图鉴复用同一套模型。material 生成可平铺纹理。mint、pickup、contact、descent 分别处理金币生成、拾取、撞石、俯冲。tuning 对象中的 attractRadius 为金币吸附半径，gearStep 为档位增量，stormCore 为风墙前缘到吞没线的距离，10 个世界单位对应 1 米。
-
-开发测试使用 Node.js 24，无需安装依赖。提交到主分支或发起拉取请求时，GitHub Actions 会运行同样的测试。
+需要 Node.js 24，无需安装依赖或配置密钥。在仓库根目录运行以下命令。
 
 ```sh
+node scripts/build.mjs
 node tests/physics.cjs
 node tests/session.cjs
 ```
 
-- [物理测试](tests/physics.cjs) 检查运动、碰撞、护盾、尾焰和风墙追击。
-- [流程测试](tests/session.cjs) 用模拟画布检查三种窗口尺寸下的输入、暂停、结算与重开。涉及画面改动时，请同时在浏览器中试玩。
-- [版本记录](CHANGELOG.md) 列出主要功能变化。
+修改 [src](src) 或 [assets](assets) 后，请一并提交重新生成的 `index.html`。CI 会检查源码与离线版是否一致。
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 调整速度、碰撞和坐骑 | [物理与规则](src/physics.js) |
+| 改角色外观或沙丘背景 | [角色模型](src/models.js) · [沙漠场景](src/landscape.js) |
+| 了解构建、测试与发布 | [开发文档](docs/development.md) · [版本记录](CHANGELOG.md) |
+| 报告故障或建议功能 | [新建议与反馈](https://github.com/chenshiyi947-dotcom/sand-rush/issues/new/choose) |
+| 提交代码 | [贡献指南](CONTRIBUTING.md) · [社区行为准则](CODE_OF_CONDUCT.md) |
+| 私下报告安全问题 | [安全策略](SECURITY.md) |

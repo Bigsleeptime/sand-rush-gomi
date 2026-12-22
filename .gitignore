@@ -1,10 +1,18 @@
+# Editors and operating systems
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.swp
+
+# Local tools and exports
 node_modules/
 coverage/
+dist/
 *.log
 *.zip
+
+# Local configuration
 .env
 .env.*
+!.env.example
