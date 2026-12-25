@@ -1,4 +1,4 @@
-# 一给窝里giaogiao大冒险 · Sand Rush
+# 扣1送地狱火 · Sand Rush
 
 [在线试玩](https://chenshiyi947-dotcom.github.io/sand-rush/) · [下载离线版 ZIP](https://github.com/chenshiyi947-dotcom/sand-rush/archive/refs/heads/main.zip) · [游玩指南](docs/gameplay.md) · [MIT 许可](LICENSE)
 
