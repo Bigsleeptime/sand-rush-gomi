@@ -1,4 +1,4 @@
-# 东明大冒险 · Sand Rush
+# 东明骑oldmeng大冒险 · Sand Rush
 
 [在线试玩](https://chenshiyi947-dotcom.github.io/sand-rush/) · [下载离线版 ZIP](https://github.com/chenshiyi947-dotcom/sand-rush/archive/refs/heads/main.zip) · [游玩指南](docs/gameplay.md) · [MIT 许可](LICENSE)
 
